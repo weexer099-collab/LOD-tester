@@ -1,1 +1,16 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.17.21'
+}
 
+version = '0.1.0'
+group = 'blockylod'
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.19.3'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
